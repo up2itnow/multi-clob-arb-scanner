@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ArbPulse — Neutral Read-Only Multi-CLOB Prediction Spread Feed</title>
+  <meta name="description" content="Strictly read-only prediction-market spread scanner and data feed across Polymarket and Kalshi. Zero trade execution, zero wallet custody." />
+  <style>
+    :root { --bg:#0b0f14; --card:#121821; --border:#223042; --ink:#e6edf5; --muted:#9fb0c4; --accent:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:960px; margin:0 auto; padding:48px 20px 80px; }
+    .badge { display:inline-block; padding:4px 10px; border:1px solid var(--accent); color:var(--accent); border-radius:999px; font-size:12px; font-weight:600; }
+    .notice { background:#1c1917; border:1px solid #78350f; color:#fde68a; border-radius:10px; padding:14px 16px; font-size:14px; margin:20px 0; }
+    h1 { font-size:clamp(30px,5vw,46px); line-height:1.15; margin:16px 0 12px; }
+    .lead { color:var(--muted); font-size:18px; max-width:720px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:28px 0 40px; }
+    .btn { display:inline-block; padding:12px 18px; border-radius:8px; text-decoration:none; font-weight:600; }
+    .btn-primary { background:var(--accent); color:#1c1917; }
+    .btn-ghost { border:1px solid var(--border); color:var(--ink); }
+    pre { background:#06090d; border:1px solid var(--border); border-radius:10px; padding:16px; overflow:auto; font-size:13px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin:32px 0; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; }
+    .price { font-size:30px; font-weight:700; margin:8px 0; }
+    .muted { color:var(--muted); font-size:14px; }
+    footer { margin-top:56px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+    footer a { color:var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">V03 · Strictly Read-Only Market Data · Red-Team Hardened v1.1.0</span>
+    <h1>Neutral cross-CLOB spread visibility across Polymarket &amp; Kalshi.</h1>
+    <p class="lead">ArbPulse is an independent, strictly read-only prediction-market spread scanner and data feed with honest two-leg fee-adjusted math, CSV exports, and webhook alert formatting.</p>
+
+    <div class="notice">
+      <strong>Important Disclaimer:</strong> Informational software / paper-simulation tool only — not investment, trading, legal, or tax advice; no guaranteed profits. ArbPulse enforces a strictly read-only HTTP guard and never executes orders or holds customer funds.
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/up2itnow0822/multi-clob-arb-scanner">Get Free OSS Scanner (v1.1.0)</a>
+      <a class="btn btn-ghost" href="https://github.com/up2itnow0822/multi-clob-arb-scanner/issues/new?title=ArbPulse%20Pro%20%2F%20Quant%20Feed%20Onboarding">Request Pro / Quant Feed Access</a>
+    </div>
+
+    <h2>Quick Start (Read-Only)</h2>
+    <pre><code>git clone https://github.com/up2itnow0822/multi-clob-arb-scanner.git
+cd multi-clob-arb-scanner
+pip install -r requirements.txt
+python arb_scanner.py --output json</code></pre>
+
+    <h2>Transparent Pricing</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Community</h3>
+        <div class="price">$0<span class="muted">/mo</span></div>
+        <p class="muted">Self-hosted MIT read-only scanner, CSV/webhook formatters, and delayed 15-min community snapshots.</p>
+      </div>
+      <div class="card">
+        <h3>Pro Alerts</h3>
+        <div class="price">$49<span class="muted">/mo</span></div>
+        <p class="muted">Real-time cross-CLOB spread alerts (Discord/Telegram/Webhook), liquidity depth filter, and 90-day spread history.</p>
+      </div>
+      <div class="card">
+        <h3>Quant API</h3>
+        <div class="price">$149<span class="muted">/mo</span></div>
+        <p class="muted">Low-latency read-only JSON/WebSocket feed and historical CSV exports for backtesting (zero trade execution).</p>
+      </div>
+    </div>
+
+    <footer>
+      <p><strong>AI Agent Economy LLC</strong> · Non-custodial read-only market data SaaS billed via Stripe Billing. Cancel online anytime with one click.</p>
+      <p>Informational software / paper-simulation tool only — not investment, trading, legal, or tax advice; no guaranteed profits. Support: <a href="https://github.com/up2itnow0822/multi-clob-arb-scanner/issues">GitHub Issues</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
