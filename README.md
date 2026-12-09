@@ -1,11 +1,11 @@
-# Multi-CLOB Arb Scanner
+# ArbPulse — Multi-CLOB Prediction Spread Scanner
 
 [![Discord](https://img.shields.io/discord/1475549260140253194?label=Community&logo=discord&color=5865F2)](https://discord.gg/958AACqf7Y)
 
-
-> **Independent multi-CLOB arbitrage scanner for prediction markets.**
-> Works with Polymarket today. Add your Kalshi API key to unlock full cross-CLOB scanning.
-> Built after Polymarket acquired Dome — because the community deserves neutral infrastructure.
+> **Independent, strictly read-only multi-CLOB spread scanner for prediction markets (Polymarket + Kalshi).**
+> Built after Polymarket acquired Dome — neutral read-only market-data infrastructure with zero order execution and zero wallet custody.
+>
+> **Disclaimer:** Informational software / paper-simulation tool only — not investment, trading, legal, or tax advice; no guaranteed profits.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://python.org)
@@ -28,10 +28,10 @@ control. No middlemen. No vendor lock-in. Add your own keys, run your own scans.
 
 Scans for **pricing divergences** between prediction market platforms on the same underlying event.
 
-**The arb logic:**
-- If Polymarket says "Biden wins: 55¢" and Kalshi says "Biden wins: 45¢"
-- Buy YES on Kalshi (45¢) + NO on Polymarket (45¢) = 90¢ total cost
-- Either outcome pays $1.00 → **guaranteed 10¢ profit per $1 invested**
+**The spread math (illustrative theoretical example before fees/slippage):**
+- Suppose Polymarket quotes YES at 55¢ / NO at 45¢ and Kalshi quotes YES at 45¢ / NO at 55¢ on the same event.
+- Combined two-leg theoretical cost (Kalshi YES 45¢ + Polymarket NO 45¢) = 90¢ before platform fees, slippage, liquidity depth, and settlement timing risk.
+- `arb_scanner.py` uses actual `yes_price + no_price` two-leg quotes plus configurable taker fees and enforces a **strictly read-only HTTP guard** (non-`GET`/`HEAD` requests are refused in code).
 
 ```
 MULTI-CLOB ARB SCANNER  |  Polymarket + Kalshi  |  v1.0.0
@@ -152,7 +152,21 @@ This scanner identifies **theoretical** arbitrage opportunities. Real execution 
 - **Transfer friction:** Cross-platform deposits/withdrawals take time (and may close the window)
 - **Matching accuracy:** The keyword heuristic may false-match unrelated events
 
-**Always verify manually before trading.**
+**Always verify manually. Informational software / paper-simulation tool only — not investment, trading, legal, or tax advice; no guaranteed profits.**
+
+---
+
+## ArbPulse Managed Spread Feed & Plans
+
+Strictly read-only market data SaaS (zero trade execution, zero custodial wallets):
+
+| Tier | Price | Includes |
+|---|---|---|
+| **Community (OSS)** | `$0/mo` | Self-hosted read-only scanner (`arb_scanner.py`), CSV/webhook formatter (`arbpulse_feed.py`), delayed Discord snapshots |
+| **Pro Alerts** | `$49/mo` | Real-time cross-CLOB spread alerts (Discord/Telegram/Webhook), liquidity depth filter, 90-day spread history |
+| **Quant API** | `$149/mo` | Low-latency JSON/WebSocket feed + historical CSV exports for backtesting (strictly read-only data) |
+
+Full details, Terms, Privacy, and self-serve cancellation: [ArbPulse Product Page](https://up2itnow0822.github.io/multi-clob-arb-scanner/) · [GitHub Issues](https://github.com/up2itnow0822/multi-clob-arb-scanner/issues) (non-custodial Stripe Billing; cancel online anytime).
 
 ---
 
@@ -167,15 +181,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to:
 
 ## Roadmap
 
-- [ ] Kalshi RSA auth implementation (scaffolded — help wanted!)
+- [x] Kalshi Trade API v2 public discovery + optional RSA-PSS signing (`v1.1.0`)
+- [x] Read-only HTTP guard, secret redaction & honest two-leg fee-adjusted math (`v1.1.0`)
+- [x] CSV export & read-only Discord/Telegram/Webhook alert formatter (`arbpulse_feed.py`)
 - [ ] WebSocket real-time spread monitoring
 - [ ] Novig integration (CFTC-licensed, API coming)
 - [ ] Manifold Markets integration (open API)
 - [ ] Persistent opportunity logging (SQLite)
-- [ ] Telegram / Discord alerting on spread detection
-- [ ] Auto-execution via [Agent Wallet SDK](https://github.com/up2itnow0822/agent-wallet-sdk)
 - [ ] Embedding-based market matching (OpenAI / local model)
-- [ ] Fee-adjusted profit calculations
 
 ---
 
